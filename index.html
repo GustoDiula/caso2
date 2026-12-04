@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyQuest - RPG de Código com IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- SPLASH SCREEN -->
+    <div id="splash" class="splash-screen">
+      <div class="logo-anim">⚔️</div>
+      <h1>StudyQuest</h1>
+      <p>Programe scripts reais, passe pela IA Mentora e derrote os Chefões!</p>
+      <button class="btn-start" onclick="iniciarApp()">Entrar na Masmorra</button>
+    </div>
+
+    <!-- BARRA SUPERIOR DE STATUS -->
+    <header class="top-bar">
+      <div>❤️ HP: <strong id="hero-hp">100</strong></div>
+      <div>🌟 Nível <strong id="hero-lvl">1</strong></div>
+      <div>✨ XP: <strong id="hero-xp">0</strong></div>
+    </header>
+
+    <main class="content">
+      <!-- ABA 1: MAPA DE MISSÕES COM IA -->
+      <section id="tab-mapa" class="screen active">
+        <div class="fase-header">
+          <h2 id="titulo-fase">🗺️ Fase 1: Fundamentos</h2>
+          <span class="badge-fase" id="progresso-missoes">0/2 Missões</span>
+        </div>
+        <p class="subtitulo">Escreva o script pedido. A IA embutida validará seu código!</p>
+
+        <!-- Container onde as missões da fase atual são geradas via JS -->
+        <div id="lista-missoes"></div>
+      </section>
+
+      <!-- ABA 2: BATALHA CONTRA CHEFÃO -->
+      <section id="tab-batalha" class="screen">
+        <h2 id="boss-nome">🐉 Boss 1: Dragão dos Algoritmos</h2>
+        <div class="boss-box" id="boss-card">
+          <div id="boss-emoji" style="font-size: 55px;">👹</div>
+          <p>HP do Chefão: <strong id="boss-hp">100</strong>/<span id="boss-max-hp">100</span></p>
+          <div class="hp-bar"><div id="boss-fill" style="width: 100%;"></div></div>
+          <p id="boss-status" style="font-size: 12px; margin-top: 8px; color: #fca5a5;">
+            Conclua as missões para enfraquecê-lo ou ataque no desafio abaixo!
+          </p>
+        </div>
+
+        <div class="card" id="desafio-boss-area">
+          <p><strong id="boss-pergunta">Desafio de Ataque: Qual tag cria um link em HTML?</strong></p>
+          <input type="text" id="resposta-boss" placeholder="Digite sua resposta aqui...">
+          <button onclick="atacarBossComCodigo()">⚔️ Executar Ataque</button>
+        </div>
+
+        <button id="btn-proximo-boss" class="btn-next-stage hidden" onclick="avancarParaFase2()">
+          🚀 Avançar para Fase 2 (Boss Difícil)
+        </button>
+      </section>
+
+      <!-- ABA 3: INVENTÁRIO / MEDALHAS -->
+      <section id="tab-inventario" class="screen">
+        <h2>🎒 Conquistas & Medalhas</h2>
+        <div class="card">
+          <p>🏅 <strong>Calouro Destemido</strong> — Iniciou a jornada</p>
+          <p id="med-ia" style="opacity: 0.4; margin-top: 8px;">🔒 <strong>Aprovado pela IA</strong> — Passou no 1º teste de script</p>
+          <p id="med-boss1" style="opacity: 0.4; margin-top: 8px;">🔒 <strong>Matador de Dragões</strong> — Derrotou o Boss 1</p>
+          <p id="med-boss2" style="opacity: 0.4; margin-top: 8px;">🔒 <strong>Mestre Full-Stack</strong> — Derrotou o Boss Final (Fase 2)</p>
+        </div>
+      </section>
+
+      <!-- ABA 4: MEU HERÓI -->
+      <section id="tab-heroi" class="screen">
+        <h2>🧙‍♂️ Perfil do Herói</h2>
+        <div class="card">
+          <label>Escolha sua Classe:</label>
+          <select id="classe-select" onchange="mudarClasse()">
+            <option value="🧙‍♂️ Mago do Código">🧙‍♂️ Mago do Código</option>
+            <option value="🛡️ Guerreira dos Dados">🛡️ Guerreira dos Dados</option>
+            <option value="🏹 Arqueiro da Lógica">🏹 Arqueiro da Lógica</option>
+          </select>
+          <h3 id="classe-atual" style="margin-top:12px;">🧙‍♂️ Mago do Código</h3>
+          <button class="btn-cura" onclick="usarPocao()">🧪 Usar Poção de Cura (+30 HP)</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="mudarAba('tab-mapa', this)">🗺️<br>Missões</button>
+      <button class="nav-btn" onclick="mudarAba('tab-batalha', this)">⚔️<br>Boss</button>
+      <button class="nav-btn" onclick="mudarAba('tab-inventario', this)">🎒<br>Medalhas</button>
+      <button class="nav-btn" onclick="mudarAba('tab-heroi', this)">🧙‍♂️<br>Herói</button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
